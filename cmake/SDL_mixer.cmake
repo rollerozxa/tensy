@@ -1,10 +1,10 @@
 
-set(DEP_SDL_MIXER_VER "4aab76ed760ce521501e36b07962ba18d4a73e34")
+set(DEP_SDL_MIXER_VER "f145a77a7a8384cbc445354b8480bc3f97b33f25")
 download_dep_tarball(
 	"SDL_mixer"
 	"${DEP_SDL_MIXER_VER}"
 	"https://github.com/libsdl-org/SDL_mixer/archive/${DEP_SDL_MIXER_VER}.tar.gz"
-	"c1530fd974193cca7824c6137b45cca9e146566800e6ebeea007b45e9bf8874d"
+	"526f01ce86510622ca43b297a807bba8b52292c18814762b8bb47ad26ac38754"
 )
 
 file(REMOVE_RECURSE "${CMAKE_SOURCE_DIR}/lib/SDL_mixer/external/libxmp")
