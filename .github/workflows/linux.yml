@@ -16,9 +16,14 @@ jobs:
           - arch: aarch64
             runner: ubuntu-24.04-arm
     container:
-      image: debian:bullseye
+      image: debian/eol:bullseye
     steps:
-      - uses: actions/checkout@v6
+      - run: |
+          echo "deb http://archive.debian.org/debian bullseye main" > /etc/apt/sources.list
+          echo "deb http://snapshot.debian.org/archive/debian-security/20260831T211327Z/ bullseye-security main" >> /etc/apt/sources.list
+          echo "deb http://archive.debian.org/debian bullseye-updates main" >> /etc/apt/sources.list
+
+      - uses: actions/checkout@v7
 
       - name: Install build dependencies
         run: |
