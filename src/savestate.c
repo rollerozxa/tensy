@@ -129,5 +129,7 @@ uint64_t savestate_read_identifier(void) {
 
 	uint64_t identifier;
 	READ_LONG(identifier);
+
+	SDL_CloseIO(io);
 	return identifier;
 }
