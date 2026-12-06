@@ -112,7 +112,8 @@ static void SDLCALL save_puzzle_level_cb(void *userdata, const char * const *fil
 		int p = 0;
 		for (int x = 0; x < puzzle.width; x++) {
 			int v = puzzle.board[y][x];
-			rowbuf[p++] = (char)('0' + v);
+			if (v == 0) v = '0';
+			rowbuf[p++] = (char)v;
 			if (p >= (int)sizeof(rowbuf) - 2) break;
 		}
 		rowbuf[p++] = '\n';
@@ -195,8 +196,12 @@ static void SDLCALL open_puzzle_level_cb(void *userdata, const char * const *fil
 
 	for (int y = 0; y < h; y++) {
 		READ_LINE();
-		for (int x = 0; x < w; x++)
-			puzzle.board[y][x] = line[x] - '0';
+		for (int x = 0; x < w; x++) {
+			puzzle.board[y][x] = line[x];
+
+			if (line[x] == '0')
+				puzzle.board[y][x] = 0;
+		}
 	}
 
 	SDL_CloseIO(stream);
