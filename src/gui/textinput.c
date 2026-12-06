@@ -26,7 +26,7 @@ void textinput_clear(TextInput *input) {
 }
 
 void textinput_settext(TextInput *input, const char *text) {
-	SDL_strlcpy(input->buffer, text, SDL_strnlen(text, TEXTINPUT_BUFFER_SIZE));
+	SDL_strlcpy(input->buffer, text, sizeof(input->buffer));
 	input->cursor_pos = SDL_strnlen(input->buffer, TEXTINPUT_BUFFER_SIZE);
 }
 
