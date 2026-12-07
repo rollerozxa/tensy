@@ -89,7 +89,7 @@ void gamestate_traverse(void) {
 
 static void gamestate_finish(void) {
 	uint64_t identifier = savestate_read_identifier();
-	if (identifier == game.identifier) {
+	if (game.identifier != 0 && identifier == game.identifier) {
 		// destroy savestate
 		savestate_delete();
 	}
