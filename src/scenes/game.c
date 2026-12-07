@@ -228,6 +228,10 @@ void game_init(void) {
 		board.physics = current_gamemode().gravity_mode == GRA_Always;
 
 	game.shuffles = current_gamemode().unlimited_shuffles ? -1 : 3;
+
+	for (int i = 0; i < 9; i++)
+		game.number_stats[i] = 0;
+
 	if (game.mode == GM_Puzzle)
 		game.shuffles = 0;
 
