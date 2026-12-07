@@ -23,7 +23,6 @@
 #endif
 
 static SDL_Texture *texture_bank[100];
-static bool textures_loaded = false;
 
 static bool force_nearest = false;
 
@@ -64,8 +63,6 @@ void textures_init(SDL_Renderer *renderer) {
 	LOAD_TEX(TEX_SETTINGS, settings_png, "settings.png");
 	LOAD_TEX(TEX_SHUFFLE, shuffle_png, "shuffle.png");
 	LOAD_TEX(TEX_UNDO, undo_png, "undo.png");
-
-	textures_loaded = true;
 }
 
 SDL_Surface *get_icon_surface(void) {
