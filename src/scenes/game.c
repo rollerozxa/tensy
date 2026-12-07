@@ -84,8 +84,12 @@ static bool do_move(void) {
 			continue;
 
 		board.p[x][y].removed = true;
-		game.number_stats[board.p[x][y].number - 1]++;
 		settings()->numbers_removed++;
+
+		if (board.p[x][y].number < 1 || board.p[x][y].number > 9)
+			continue; // Invalid number
+
+		game.number_stats[board.p[x][y].number - 1]++;
 		settings()->numbers[board.p[x][y].number - 1]++;
 	}}
 
