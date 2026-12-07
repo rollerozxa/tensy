@@ -4,12 +4,12 @@ plugins {
 
 android {
 	namespace = "se.voxelmanip.tensy"
-	compileSdk = 35
+	compileSdk = 37
 	ndkVersion = "30.0.16248370"
 
 	defaultConfig {
 		minSdk = 21
-		targetSdk = 35
+		targetSdk = 37
 		versionCode 2
 		versionName "1.0.1"
 
