@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <unistd.h>
 
-static const uint8_t filever = 2;
+static const uint8_t filever = 3;
 
 static char statesave_file[512];
 
@@ -13,29 +13,29 @@ bool savestate_exists(void) {
 	fileio_pref_path(statesave_file, sizeof(statesave_file), "savestate.bin");
 
 	SDL_IOStream *io = SDL_IOFromFile(statesave_file, "rb");
-	if (io) {
-		uint8_t tmp;
-		READ_BYTE(tmp);
-		if (tmp != filever)
-			return false; // wrong version, pretend it doesn't exist
+	if (!io)
+		return false;
 
+	uint8_t tmp;
+	READ_BYTE(tmp);
+	if (tmp < 2 || tmp > filever) {
 		SDL_CloseIO(io);
-		return true;
+		return false; // wrong version, pretend it doesn't exist
 	}
 
-	return false;
+	SDL_CloseIO(io);
+	return true;
 }
 
 bool savestate_delete(void) {
 	SDL_IOStream *io = SDL_IOFromFile(statesave_file, "rb");
-	if (io) {
-		// Make sure we grabbed a file and not the user's home folder or something equally horrifying
-		SDL_CloseIO(io);
-		SDL_RemovePath(statesave_file);
-		return true;
-	}
+	if (!io)
+		return false;
 
-	return false;
+	// Make sure we grabbed a file and not the user's home folder or something equally horrifying
+	SDL_CloseIO(io);
+	SDL_RemovePath(statesave_file);
+	return true;
 }
 
 bool savestate_save(void) {
@@ -54,6 +54,7 @@ bool savestate_save(void) {
 	WRITE_FLOAT(game.board.scale);
 	WRITE_FLOAT(game.board.cell_size);
 	WRITE_BOOL(game.board.physics);
+	WRITE_INT(game.board.boardsize);
 	for (int x = 0; x < game.board.w; x++) {
 		for (int y = 0; y < game.board.h; y++) {
 			// MSB is used to store whether a cell has been removed
@@ -65,6 +66,8 @@ bool savestate_save(void) {
 
 	for (int i = 0; i < 9; i++)
 		WRITE_SHORT(game.number_stats[i]);
+
+	WRITE_INT(game.shuffles);
 
 	SDL_CloseIO(io);
 
@@ -95,6 +98,8 @@ bool savestate_load(void) {
 	READ_FLOAT(game.board.scale);
 	READ_FLOAT(game.board.cell_size);
 	READ_BOOL(game.board.physics);
+	if (filever >= 3)
+		READ_INT(game.board.boardsize);
 	board_change_scale(&game.board, game.board.scale);
 	board_reset(&game.board);
 	for (int x = 0; x < game.board.w; x++) {
@@ -112,6 +117,27 @@ bool savestate_load(void) {
 		game.number_stats[i] = stat;
 	}
 
+	if (filever >= 3)
+		READ_INT(game.shuffles);
+	else {
+		// Some fields were missing in the old save format
+
+		// Can't do much about the shuffles, so just reset it to 0
+		game.shuffles = 0;
+
+		// Try to guess the board size based on the width and height
+		if (game.board.w == 15 && game.board.h == 8)
+			game.board.boardsize = 0; // Small
+		else if (game.board.w == 20 && game.board.h == 10)
+			game.board.boardsize = 1; // Medium
+		else if (game.board.w == 30 && game.board.h == 15)
+			game.board.boardsize = 2; // Big
+		else if (game.board.w == 60 && game.board.h == 30)
+			game.board.boardsize = 3; // Hyuge!
+		else
+			game.board.boardsize = 3; // whatever
+	}
+
 	SDL_CloseIO(io);
 
 	return true;
@@ -124,8 +150,10 @@ uint64_t savestate_read_identifier(void) {
 
 	uint8_t tmp;
 	READ_BYTE(tmp);
-	if (tmp != filever)
+	if (tmp < 2 || tmp > filever) {
+		SDL_CloseIO(io);
 		return false; // uhh
+	}
 
 	uint64_t identifier;
 	READ_LONG(identifier);
