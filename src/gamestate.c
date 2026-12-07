@@ -53,6 +53,7 @@ void gamestate_undo(void) {
 	ChkNode *node = head;
 	head = node->prev;
 
+	board_free(&game.board);
 	board_copy(&game.board, &node->checkpoint.board);
 	game.score = node->checkpoint.score;
 	game.shuffles = node->checkpoint.shuffles;
