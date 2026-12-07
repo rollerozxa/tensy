@@ -104,7 +104,7 @@ static void SDLCALL save_puzzle_level_cb(void *userdata, const char * const *fil
 		return;
 	}
 
-	SDL_IOprintf(stream, "1\n%d\n%d\n30\n", puzzle.width, puzzle.height);
+	SDL_IOprintf(stream, "1\n%d\n%d\n%d\n", puzzle.width, puzzle.height, (int)(puzzle.boardsize * 10));
 
 	for (int y = 0; y < puzzle.height; y++) {
 		// build row into small buffer then write
@@ -208,6 +208,7 @@ static void SDLCALL open_puzzle_level_cb(void *userdata, const char * const *fil
 
 	puzzle.width = w;
 	puzzle.height = h;
+	puzzle.boardsize = (float)cellsize / 10;
 	sel = (SDL_Point){0, 0};
 
 	sound_play(SND_WOOZY);
