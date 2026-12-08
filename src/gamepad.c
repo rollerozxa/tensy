@@ -2,6 +2,7 @@
 #include "consts.h"
 #include "gamesettings.h"
 #include "toast.h"
+#include "virtual_cursor.h"
 #include <SDL3/SDL.h>
 
 static SDL_Gamepad *_gamepad = NULL;
@@ -36,8 +37,15 @@ void gamepad_handle_hotswap(const SDL_Event *ev) {
 		case SDL_EVENT_GAMEPAD_ADDED:
 			if (!_gamepad) {
 				_gamepad = SDL_OpenGamepad(ev->gdevice.which);
-				FMT_STRING(msg, 512, "Gamepad %s connected", SDL_GetGamepadName(_gamepad));
-				toast_show(msg, 2.0f);
+
+				// SDL_OpenGamepad may return NULL, so check for that
+				if (_gamepad) {
+					FMT_STRING(msg, 512, "Gamepad %s connected", SDL_GetGamepadName(_gamepad));
+					toast_show(msg, 2.0f);
+
+					if (virtual_cursor_get_state() == VC_FORCE_OFF)
+						virtual_cursor_set_state(VC_INACTIVE);
+				}
 			}
 			break;
 
@@ -46,7 +54,14 @@ void gamepad_handle_hotswap(const SDL_Event *ev) {
 				FMT_STRING(msg, 512, "Gamepad %s disconnected", SDL_GetGamepadName(_gamepad));
 				toast_show(msg, 2.0f);
 				SDL_CloseGamepad(_gamepad);
+
+				// Check if another gamepad may be connected and switch to it
 				_gamepad = gamepad_find();
+
+				if (!_gamepad) {
+					// If there is no other gamepad, disable the virtual cursor
+					virtual_cursor_set_state(VC_INACTIVE);
+				}
 			}
 			break;
 	}
