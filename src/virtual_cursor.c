@@ -17,6 +17,9 @@ static VirtualCursorState virtual_state = VC_INACTIVE;
 // Default deadzone for joystick input
 static const float JOYSTICK_DEADZONE = 0.05f;
 
+// Cursor speed in screen pixels at full stick tilt
+static const float CURSOR_SPEED = 600.0f;
+
 static void clamp_virtual_pos(void) {
 	vc.x = SDL_clamp(vc.x, 0, SCREEN_W);
 	vc.y = SDL_clamp(vc.y, 0, SCREEN_H);
@@ -37,8 +40,8 @@ static void simulate_mouse_motion(float xrel, float yrel) {
 	SDL_Event ev;
 	memset(&ev, 0, sizeof(ev));
 	ev.type = SDL_EVENT_MOUSE_MOTION;
-	int old_x = vc.x;
-	int old_y = vc.y;
+	float old_x = vc.x;
+	float old_y = vc.y;
 	vc.x += xrel;
 	vc.y += yrel;
 	clamp_virtual_pos();
@@ -135,8 +138,8 @@ void virtual_cursor_update(void) {
 	}
 
 	simulate_mouse_motion(
-		dx * 10.0f,
-		dy * 10.0f);
+		dx * CURSOR_SPEED * dt,
+		dy * CURSOR_SPEED * dt);
 }
 
 void virtual_cursor_draw(void) {

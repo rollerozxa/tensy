@@ -73,7 +73,7 @@ void AppUpdate(void) {
 	overlay_run_update();
 
 	toast_update(dt);
-	virtual_cursor_update();
+	virtual_cursor_update(dt);
 }
 
 void AppDraw(SDL_Renderer *renderer) {

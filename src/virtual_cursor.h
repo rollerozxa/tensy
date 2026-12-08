@@ -15,6 +15,6 @@ SDL_FPoint virtual_cursor_get_pos(void);
 int virtual_cursor_clicked(void);
 
 void virtual_cursor_event(const SDL_Event *ev);
-void virtual_cursor_update(void);
+void virtual_cursor_update(float dt);
 void virtual_cursor_draw(void);
 
