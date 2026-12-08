@@ -334,7 +334,7 @@ bool game_event(const SDL_Event *ev) {
 			break;
 
 		case SDL_EVENT_GAMEPAD_BUTTON_DOWN: {
-			if (!gamepad_enabled())
+			if (!gamepad_enabled() || !gamepad_is_active_event(ev))
 				break;
 
 			int b = ev->gbutton.button;
@@ -377,7 +377,7 @@ bool game_event(const SDL_Event *ev) {
 		} break;
 
 		case SDL_EVENT_GAMEPAD_BUTTON_UP: {
-			if (!gamepad_enabled())
+			if (!gamepad_enabled() || !gamepad_is_active_event(ev))
 				break;
 
 			int b = ev->gbutton.button;

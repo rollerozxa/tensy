@@ -75,3 +75,7 @@ SDL_FPoint gamepad_get_left_stick(void) {
 
 	return pos;
 }
+
+bool gamepad_is_active_event(const SDL_Event *ev) {
+	return _gamepad && ev->gbutton.which == SDL_GetGamepadID(_gamepad);
+}
