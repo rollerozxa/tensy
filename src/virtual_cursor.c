@@ -36,6 +36,15 @@ static void simulate_mouse_button(int button, bool down) {
 	SDL_PushEvent(&ev);
 }
 
+// Release the virtual cursor click if it's held down
+static void release_click(void) {
+	if (!v_clicked)
+		return;
+
+	v_clicked = 0;
+	simulate_mouse_button(SDL_BUTTON_LEFT, false);
+}
+
 static void simulate_mouse_motion(float xrel, float yrel) {
 	SDL_Event ev;
 	memset(&ev, 0, sizeof(ev));
@@ -58,6 +67,9 @@ VirtualCursorState virtual_cursor_get_state(void) {
 }
 
 void virtual_cursor_set_state(VirtualCursorState state) {
+	if (state == VC_FORCE_OFF)
+		release_click();
+
 	virtual_state = state;
 }
 
@@ -75,14 +87,19 @@ void virtual_cursor_event(const SDL_Event *ev) {
 	if (!gamepad_enabled())
 		return;
 
+	if (ev->type != SDL_EVENT_GAMEPAD_BUTTON_DOWN && ev->type != SDL_EVENT_GAMEPAD_BUTTON_UP)
+		return;
+
+	if (!gamepad_is_active_event(ev))
+		return;
+
 	// Allow forcibly disabling virtual cursor by pressing the right joystick button
 	if (ev->type == SDL_EVENT_GAMEPAD_BUTTON_DOWN && ev->gbutton.button == SDL_GAMEPAD_BUTTON_RIGHT_STICK) {
 		if (virtual_state == VC_FORCE_OFF) {
-			virtual_state = VC_INACTIVE;
+			virtual_cursor_set_state(VC_INACTIVE);
 			toast_show("Virtual cursor enabled", 2.0f);
 		} else {
-			virtual_state = VC_FORCE_OFF;
-			v_clicked = 0;
+			virtual_cursor_set_state(VC_FORCE_OFF);
 			toast_show("Virtual cursor disabled", 2.0f);
 		}
 	}
@@ -99,18 +116,18 @@ void virtual_cursor_event(const SDL_Event *ev) {
 			break;
 
 		case SDL_EVENT_GAMEPAD_BUTTON_UP:
-			if (ev->gbutton.button == SDL_GAMEPAD_BUTTON_SOUTH) {
-				v_clicked = 0;
-				simulate_mouse_button(SDL_BUTTON_LEFT, false);
-			}
+			if (ev->gbutton.button == SDL_GAMEPAD_BUTTON_SOUTH)
+				release_click();
+
 			break;
 	}
-
 }
 
-void virtual_cursor_update(void) {
-	if (!gamepad_enabled() || !gamepad_is_connected() || virtual_state == VC_FORCE_OFF)
+void virtual_cursor_update(float dt) {
+	if (!gamepad_enabled() || !gamepad_is_connected() || virtual_state == VC_FORCE_OFF) {
+		release_click();
 		return;
+	}
 
 	SDL_FPoint joystick = gamepad_get_left_stick();
 
