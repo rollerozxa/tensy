@@ -23,7 +23,6 @@
 #include "media/assetloader.h"
 
 SDL_Window *window;
-SDL_Renderer *renderer;
 
 bool rec_calibrator = false;
 
@@ -88,12 +87,9 @@ SDL_AppResult SDL_AppInit(void **rustptr, int argc, char **argv) {
 	windowflags |= SDL_WINDOW_OPENGL;
 #endif
 
-	SDL_CreateWindowAndRenderer(
-		APP_NAME,
-		WINDOW_W, WINDOW_H,
-		windowflags, &window, &renderer);
+	window = SDL_CreateWindow(APP_NAME, WINDOW_W, WINDOW_H, windowflags);
 
-	if (!window || !renderer) {
+	if (!window || !renderer_init(window)) {
 		const char *error = SDL_GetError();
 		FMT_STRING(msg, 1024, "Failed to start the game. Error: %s", error);
 
@@ -106,16 +102,7 @@ SDL_AppResult SDL_AppInit(void **rustptr, int argc, char **argv) {
 
 	SDL_SetWindowFillDocument(window, true);
 
-#ifdef SDL_PLATFORM_MACOS
-	if (strcmp(SDL_GetRendererName(renderer), "opengl") == 0)
-		textures_force_nearest(true);
-#endif
-
-	renderer_set_logical_presentation();
-
-	SDL_SetRenderVSync(renderer, 1);
-
-	AppInit(window, renderer);
+	AppInit(window);
 
 	return SDL_APP_CONTINUE;
 }
@@ -141,7 +128,7 @@ SDL_AppResult SDL_AppEvent(void *rustptr, SDL_Event *ev) {
 	}
 #endif
 
-	SDL_ConvertEventToRenderCoordinates(renderer, ev);
+	renderer_convert_event(ev);
 
 	AppEvent(ev);
 
@@ -156,15 +143,15 @@ SDL_AppResult SDL_AppIterate(void *rustptr) {
 	if (exiting)
 		return SDL_APP_SUCCESS;
 
-	AppDraw(renderer);
+	AppDraw();
 
-	SDL_RenderPresent(renderer);
+	renderer_present();
 
 	return SDL_APP_CONTINUE;
 }
 
 void SDL_AppQuit(void *rustptr, SDL_AppResult result) {
-	SDL_DestroyRenderer(renderer);
+	renderer_destroy();
 	SDL_DestroyWindow(window);
 
 	SDL_Quit();

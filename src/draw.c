@@ -1,33 +1,34 @@
 #include "draw.h"
 #include "consts.h"
 #include "media/textures.h"
+#include "renderer.h"
 #include <stddef.h>
 
-bool draw_line(float x1, float y1, float x2, float y2) {
-	return SDL_RenderLine(renderer, x1, y1, x2, y2);
+void draw_line(float x1, float y1, float x2, float y2) {
+	renderer_draw_line(x1, y1, x2, y2);
 }
 
-bool draw_rect(const SDL_FRect *rect) {
-	return SDL_RenderRect(renderer,rect);
+void draw_rect(const SDL_FRect *rect) {
+	renderer_draw_rect(rect, false);
 }
 
-bool draw_fill_rect(const SDL_FRect *rect) {
-	return SDL_RenderFillRect(renderer,rect);
+void draw_fill_rect(const SDL_FRect *rect) {
+	renderer_draw_rect(rect, true);
 }
 
-bool draw_texture(int texture_id, const SDL_FRect *srcrect, const SDL_FRect *dstrect) {
-	return SDL_RenderTexture(renderer, textures_get(texture_id), srcrect, dstrect);
+void draw_texture(int texture_id, const SDL_FRect *srcrect, const SDL_FRect *dstrect) {
+	renderer_texture(textures_get(texture_id), srcrect, dstrect);
 }
 
 /**
  * Convenience function for the most common used form of alpha blending.
  */
 void draw_set_blend(bool blend) {
-	SDL_SetRenderDrawBlendMode(renderer, blend ? SDL_BLENDMODE_BLEND : SDL_BLENDMODE_NONE);
+	renderer_set_blend(blend ? SDL_BLENDMODE_BLEND : SDL_BLENDMODE_NONE);
 }
 
 void draw_set_color(unsigned int color) {
-	SDL_SetRenderDrawColor(renderer,
+	renderer_set_draw_color(
 		(color >> 16) & 0xFF,
 		(color >> 8)  & 0xFF,
 		color & 0xFF,
@@ -35,7 +36,7 @@ void draw_set_color(unsigned int color) {
 }
 
 void draw_set_color_alpha(unsigned int color) {
-	SDL_SetRenderDrawColor(renderer,
+	renderer_set_draw_color(
 		(color >> 24) & 0xFF,
 		(color >> 16) & 0xFF,
 		(color >> 8)  & 0xFF,
@@ -44,8 +45,8 @@ void draw_set_color_alpha(unsigned int color) {
 
 void draw_set_alpha(unsigned char alpha) {
 	SDL_Color color;
-	SDL_GetRenderDrawColor(renderer, &color.r, &color.g, &color.b, &color.a);
-	SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, alpha);
+	renderer_get_draw_color(&color.r, &color.g, &color.b, &color.a);
+	renderer_set_draw_color(color.r, color.g, color.b, alpha);
 }
 
 void draw_box(SDL_FRect *rect) {

@@ -1,10 +1,10 @@
 #include "tex_button.h"
 #include "consts.h"
-#include "draw.h"
 #include "gui/tooltip.h"
 #include "media/sound.h"
 #include "media/textures.h"
 #include "mouse.h"
+#include "renderer.h"
 #include <stddef.h>
 
 static unsigned char tex_mod(SDL_FPoint *mouse, TexButton *button) {
@@ -60,7 +60,7 @@ void tex_button(TexButton *button) {
 	unsigned char mod = tex_mod(&mouse, button);
 	SDL_SetTextureColorMod(texture, mod, mod, mod);
 
-	SDL_RenderTexture(renderer, texture, NULL, &rect);
+	renderer_texture(texture, NULL, &rect);
 
 	if (button->tooltip) {
 		if (SDL_PointInRectFloat(&mouse, &button->_calc_rect) && !button->_disabled)

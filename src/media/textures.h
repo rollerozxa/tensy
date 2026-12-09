@@ -22,7 +22,7 @@ enum {
 void textures_force_nearest(bool force);
 SDL_ScaleMode textures_get_scalemode(void);
 
-void textures_init(SDL_Renderer *renderer);
+void textures_init(void);
 
 SDL_Texture *textures_get(int texture_id);
 

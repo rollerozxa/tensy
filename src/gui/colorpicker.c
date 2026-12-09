@@ -3,6 +3,7 @@
 #include "consts.h"
 #include "draw.h"
 #include "mouse.h"
+#include "renderer.h"
 #include <SDL3/SDL.h>
 #include <math.h>
 
@@ -61,7 +62,7 @@ static void regenerate_grid_texture(ColorPicker *picker, int w, int h) {
 		pixels[y * pitch_pixels + x] = mapped;
 	}}
 
-	picker->grid_tex = SDL_CreateTextureFromSurface(renderer, surf);
+	picker->grid_tex = renderer_create_texture_from_surface(surf);
 	SDL_DestroySurface(surf);
 
 	picker->grid_text_hue = picker->hue;
@@ -165,7 +166,7 @@ void colorpicker(ColorPicker *picker) {
 	if (!picker->grid_tex || picker->grid_tex->w != grid.w || picker->grid_tex->h != grid.h || fabs(picker->grid_text_hue - picker->hue) > 1e-6)
 		regenerate_grid_texture(picker, grid.w, grid.h);
 
-	SDL_RenderTexture(renderer, picker->grid_tex, NULL, &grid);
+	renderer_texture(picker->grid_tex, NULL, &grid);
 
 	// Draw selection box for color grid
 	draw_set_color(0xFFFFFF);

@@ -3,6 +3,7 @@
 #include <stdbool.h>
 
 #include "assetloader.h"
+#include "renderer.h"
 
 #if EMBEDDED_DATA
 #include <data/background_stripes_png.h>
@@ -36,17 +37,17 @@ SDL_ScaleMode textures_get_scalemode(void) {
 
 #define LOAD_TEX(id, data, path) \
 	surface = ASSETLOADER_PNG(data, path); \
-	texture_bank[id] = SDL_CreateTextureFromSurface(renderer, surface); \
+	texture_bank[id] = renderer_create_texture_from_surface(surface); \
 	SDL_DestroySurface(surface); \
 	SDL_SetTextureScaleMode(texture_bank[id], textures_get_scalemode())
 
 #define LOAD_TEX_LIN(id, data, path) \
 	surface = ASSETLOADER_PNG(data, path); \
-	texture_bank[id] = SDL_CreateTextureFromSurface(renderer, surface); \
+	texture_bank[id] = renderer_create_texture_from_surface(surface); \
 	SDL_DestroySurface(surface); \
 	SDL_SetTextureScaleMode(texture_bank[id], SDL_SCALEMODE_LINEAR)
 
-void textures_init(SDL_Renderer *renderer) {
+void textures_init(void) {
 	SDL_Surface *surface;
 
 	LOAD_TEX(TEX_BG_STRIPES, background_stripes_png, "background_stripes.png");

@@ -5,6 +5,7 @@
 #include "font.h"
 #include "gamesettings.h"
 #include "gui/tooltip.h"
+#include "renderer.h"
 #include <string.h>
 
 static Scene scenes[MAX_SCENES];
@@ -99,7 +100,7 @@ void scene_run_update(float dt) {
 void scene_run_draw(void) {
 	font_set_color(CLR_WHITE);
 	draw_set_color(0x0);
-	SDL_RenderClear(renderer);
+	renderer_clear();
 	draw_set_color(scenes[current_scene].color);
 	draw_fill_rect(&FULL_RECT());
 
@@ -125,7 +126,7 @@ void scene_perform_transition(void) {
 	else
 		trans_alpha -= 10;
 
-	SDL_SetRenderDrawColor(renderer, 0, 0, 0, trans_alpha);
+	renderer_set_draw_color(0, 0, 0, trans_alpha);
 
 	draw_set_blend(true);
 	draw_fill_rect(&FULL_RECT());

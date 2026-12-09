@@ -1,5 +1,5 @@
 #include "mouse.h"
-#include "draw.h"
+#include "renderer.h"
 #include "virtual_cursor.h"
 #include <SDL3/SDL_events.h>
 
@@ -15,7 +15,7 @@ int mouse_get_state_scaled(SDL_FPoint *mouse) {
 	} else {
 		SDL_FPoint temp;
 		clicked = SDL_GetMouseState(&temp.x, &temp.y);
-		SDL_RenderCoordinatesFromWindow(renderer, temp.x, temp.y, &mouse->x, &mouse->y);
+		renderer_window_to_logical(temp.x, temp.y, &mouse->x, &mouse->y);
 	}
 
 	return clicked;

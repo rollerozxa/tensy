@@ -5,6 +5,7 @@
 #include "font.h"
 #include "mouse.h"
 #include "overlay.h"
+#include "renderer.h"
 #include "text.h"
 #include <stddef.h>
 #include <SDL3/SDL.h>
@@ -44,7 +45,7 @@ void tooltip_draw(void) {
 #endif
 
 	draw_set_blend(true);
-	SDL_SetRenderDrawColor(renderer, 13, 13, 13, 235);
+	renderer_set_draw_color(13, 13, 13, 235);
 	draw_fill_rect(&tooltip_bg);
 	draw_set_blend(false);
 

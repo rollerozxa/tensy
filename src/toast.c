@@ -3,6 +3,7 @@
 #include "consts.h"
 #include "draw.h"
 #include "font.h"
+#include "renderer.h"
 #include "text.h"
 #include <SDL3/SDL.h>
 #include <stdlib.h>
@@ -39,7 +40,7 @@ void toast_draw(void) {
 	box_rect.y = SCREEN_H * 0.75f - box_rect.h / 2;
 
 	draw_set_blend(true);
-	SDL_SetRenderDrawColor(renderer, 13, 13, 13, (toast.alpha * 235));
+	renderer_set_draw_color(13, 13, 13, (toast.alpha * 235));
 	draw_fill_rect(&box_rect);
 	draw_set_blend(false);
 

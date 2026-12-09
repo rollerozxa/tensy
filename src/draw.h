@@ -3,12 +3,10 @@
 #include <SDL3/SDL.h>
 #include <stdbool.h>
 
-extern SDL_Renderer *renderer;
-
-bool draw_line(float x1, float y1, float x2, float y2);
-bool draw_rect(const SDL_FRect *rect);
-bool draw_fill_rect(const SDL_FRect *rect);
-bool draw_texture(int texture_id, const SDL_FRect *srcrect, const SDL_FRect *dstrect) ;
+void draw_line(float x1, float y1, float x2, float y2);
+void draw_rect(const SDL_FRect *rect);
+void draw_fill_rect(const SDL_FRect *rect);
+void draw_texture(int texture_id, const SDL_FRect *srcrect, const SDL_FRect *dstrect);
 
 void draw_set_blend(bool blend);
 

@@ -4,6 +4,7 @@
 #include "draw.h"
 #include "font.h"
 #include "mouse.h"
+#include "renderer.h"
 #include "text.h"
 #include <stdbool.h>
 #include <stdio.h>
@@ -63,6 +64,6 @@ void debug_draw(void) {
 	draw_line(0, mouse.y, SCREEN_W, mouse.y);
 
 	FMT_STRING(text, 1024, "%s, using %s driver, cursor pos (%f,%f)",
-		SDL_GetPlatform(), SDL_GetRendererName(renderer), mouse.x, mouse.y);
+		SDL_GetPlatform(), renderer_get_driver_name(), mouse.x, mouse.y);
 	text_draw_shadow(text, 0, 0, 1);
 }

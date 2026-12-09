@@ -1,7 +1,7 @@
 #include "font.h"
-#include "draw.h"
 #include "media/font_bitmap.h"
 #include "media/textures.h"
+#include "renderer.h"
 #include <stddef.h>
 
 static SDL_Texture *font_tex;
@@ -70,7 +70,7 @@ static SDL_Texture *font_load(void) {
 		}}
 	}}
 
-	SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, surface);
+	SDL_Texture *texture = renderer_create_texture_from_surface(surface);
 	SDL_SetTextureScaleMode(texture, FONT_SCALEMODE);
 	SDL_DestroySurface(surface);
 
@@ -114,7 +114,7 @@ void font_draw_char(unsigned char character, float cx, float cy, float scale) {
 		GLYPH_WIDTH * scale,
 		GLYPH_HEIGHT * scale
 	};
-	SDL_RenderTexture(renderer, font_tex, &srcrect, &dstrect);
+	renderer_texture(font_tex, &srcrect, &dstrect);
 }
 
 void font_draw_char_shadow(unsigned char character, float cx, float cy, float scale) {
@@ -126,7 +126,7 @@ void font_draw_char_shadow(unsigned char character, float cx, float cy, float sc
 
 	// TODO: Make this more better (this is just to make toasts fade out)
 	unsigned char alpha;
-	SDL_GetRenderDrawColor(renderer, NULL, NULL, NULL, &alpha);
+	renderer_get_draw_color(NULL, NULL, NULL, &alpha);
 	SDL_SetTextureAlphaMod(font_tex, alpha);
 
 	font_set_color((SDL_Color){0, 0, 0});

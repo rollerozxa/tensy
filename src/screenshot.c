@@ -1,10 +1,8 @@
 #include "screenshot.h"
-#include "SDL3/SDL_filesystem.h"
 #include "consts.h"
 #include "fileio.h"
+#include "renderer.h"
 #include <SDL3/SDL.h>
-
-extern SDL_Renderer *renderer;
 
 static bool screenshot_requested = false;
 
@@ -37,12 +35,12 @@ void screenshot(void) {
 		now.year, now.month, now.day,
 		now.hour, now.minute, now.second);
 
-	int w, h;
-	SDL_GetCurrentRenderOutputSize(renderer, &w, &h);
-	SDL_Surface *surface = SDL_RenderReadPixels(renderer, NULL);
+	SDL_Surface *surface = renderer_read_pixels();
 
 	if (!SDL_SavePNG(surface, path))
 		SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Failed to save screenshot to %s: %s", path, SDL_GetError());
 	else
 		SDL_Log("Screenshot saved to %s", path);
+
+	SDL_DestroySurface(surface);
 }

@@ -20,7 +20,7 @@
 
 MIX_Mixer *mixer;
 
-void AppInit(SDL_Window *window, SDL_Renderer *renderer) {
+void AppInit(SDL_Window *window) {
 	SDL_Surface *icon = get_icon_surface();
 	SDL_SetWindowIcon(window, icon);
 	SDL_DestroySurface(icon);
@@ -30,7 +30,7 @@ void AppInit(SDL_Window *window, SDL_Renderer *renderer) {
 
 	sound_init();
 	music_init();
-	textures_init(renderer);
+	textures_init();
 
 	gamepad_init();
 
@@ -76,7 +76,7 @@ void AppUpdate(void) {
 	virtual_cursor_update(dt);
 }
 
-void AppDraw(SDL_Renderer *renderer) {
+void AppDraw(void) {
 	scene_run_draw();
 	overlay_run_draw();
 
