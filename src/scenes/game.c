@@ -52,6 +52,43 @@ static TexButton pause_button, shuffle_button, undo_button, end_button;
 
 static float heartbeat_timer = 0.0f;
 
+// True when the game has suppressed the virtual gamepad cursor since the user
+// has started using D-pad controls.
+static bool cursor_suppressed = false;
+
+/// Suppress the virtual cursor when D-pad controls is active
+static void suppress_virtual_cursor(void) {
+	if (virtual_cursor_get_state() != VC_INACTIVE) {
+		virtual_cursor_set_state(VC_INACTIVE);
+		cursor_suppressed = true;
+	}
+}
+
+/// Restore the virtual cursor if it was suppressed by D-pad controls
+static void restore_virtual_cursor(void) {
+	if (cursor_suppressed && virtual_cursor_get_state() == VC_INACTIVE)
+		virtual_cursor_set_state(VC_ACTIVE);
+
+	cursor_suppressed = false;
+	gp_selection_enabled = false;
+}
+
+static void cancel_selection(void) {
+	helddown = false;
+	gp_selecting = false;
+	first_held_pos = (SDL_Point){-1,-1};
+	current_held_pos = (SDL_Point){-1,-1};
+	held_sum = -1;
+	memset(&gp_dpad, 0, sizeof(gp_dpad));
+}
+
+static void reset_selector_pos(void) {
+	gp_selector_pos = (SDL_Point){
+		(int)(board.w / 2),
+		(int)(board.h / 2)
+	};
+}
+
 static int calculate_sum(void) {
 	int sum = 0;
 
@@ -196,10 +233,8 @@ void game_init(void) {
 
 	pause_button.padding = shuffle_button.padding = undo_button.padding = end_button.padding = 3;
 
-	helddown = false;
-
-	first_held_pos = (SDL_Point){-1,-1};
-	current_held_pos = (SDL_Point){-1,-1};
+	cancel_selection();
+	restore_virtual_cursor();
 
 	gamestate_clear();
 
@@ -211,6 +246,7 @@ void game_init(void) {
 	if (game.loaded_existing) {
 		game.dirty = false;
 		game.loaded_existing = false;
+		reset_selector_pos();
 		return;
 	}
 
@@ -243,7 +279,7 @@ void game_init(void) {
 
 	board_reset(&board);
 
-	gp_selector_pos = (SDL_Point){(int)(board.w / 2), (int)(board.h / 2)};
+	reset_selector_pos();
 }
 
 static void begin_move(void) {
@@ -340,6 +376,7 @@ bool game_event(const SDL_Event *ev) {
 			int b = ev->gbutton.button;
 
 			if (b == SDL_GAMEPAD_BUTTON_START) {
+				restore_virtual_cursor();
 				overlay_switch("pause");
 				return true;
 			}
@@ -348,8 +385,7 @@ bool game_event(const SDL_Event *ev) {
 			if (b == SDL_GAMEPAD_BUTTON_DPAD_LEFT || b == SDL_GAMEPAD_BUTTON_DPAD_RIGHT ||
 				b == SDL_GAMEPAD_BUTTON_DPAD_UP || b == SDL_GAMEPAD_BUTTON_DPAD_DOWN) {
 
-				if (virtual_cursor_get_state() != VC_FORCE_OFF)
-					virtual_cursor_set_state(VC_FORCE_OFF);
+				suppress_virtual_cursor();
 
 				gp_selection_enabled = true;
 
@@ -364,8 +400,7 @@ bool game_event(const SDL_Event *ev) {
 
 			// SOUTH starts selection when pressed
 			if (gp_selection_enabled && b == SDL_GAMEPAD_BUTTON_SOUTH) {
-				if (virtual_cursor_get_state() != VC_FORCE_OFF)
-					virtual_cursor_set_state(VC_FORCE_OFF);
+				suppress_virtual_cursor();
 
 				first_held_pos = gp_selector_pos;
 				current_held_pos = first_held_pos;
@@ -428,8 +463,24 @@ bool game_event(const SDL_Event *ev) {
 void game_update(float dt) {
 	board_update(&board, dt);
 
-	if (virtual_cursor_get_state() == VC_ACTIVE) {
+	if (overlay_exists()) {
+		// Always restore the virtual cursor when an overlay appears.
+		// Not sure if this really needs to run every frame...
+		cancel_selection();
+		restore_virtual_cursor();
+	} else if (!gamepad_enabled()) {
+		// Gamepad plugged out while in-game
+
+		if (gp_selecting)
+			cancel_selection();
+		memset(&gp_dpad, 0, sizeof(gp_dpad));
+
+		cursor_suppressed = false;
 		gp_selection_enabled = false;
+	} else if (cursor_suppressed && virtual_cursor_get_state() == VC_ACTIVE) {
+		// Virtual cursor is becoming active after D-pad controls is used
+		gp_selection_enabled = false;
+		cursor_suppressed = false;
 	}
 
 	handle_gp_dpad_update(dt);
