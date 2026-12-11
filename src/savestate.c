@@ -83,8 +83,10 @@ bool savestate_load(void) {
 
 	uint8_t tmp;
 	READ_BYTE(tmp);
-	if (tmp != filever)
+	if (tmp < 2 || tmp > filever) {
+		SDL_CloseIO(io);
 		return false; // uhh
+	}
 
 	READ_LONG(game.identifier);
 	READ_UINT(game.score);
