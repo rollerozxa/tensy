@@ -20,6 +20,7 @@ void shuffle_init(void) {
 bool shuffle_event(const SDL_Event *ev) {
 	if (button_event(ev, &yes_button)) {
 		gamestate_clear();
+		game.dirty = true;
 		board_shuffle_animated(&game.board, 1);
 
 		if (!current_gamemode().unlimited_shuffles)
