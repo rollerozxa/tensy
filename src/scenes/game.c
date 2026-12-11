@@ -239,6 +239,7 @@ void game_init(void) {
 	gamestate_clear();
 
 	game.dirty = true;
+	game.dead = false;
 
 	if (game.mode != GM_Puzzle)
 		game.testplaying_puzzle = false;
@@ -272,7 +273,6 @@ void game_init(void) {
 		game.shuffles = 0;
 
 	game.score = 0;
-	game.dead = false;
 
 	if (game.mode != GM_Puzzle)
 		board_change_size(&board, board.w, board.h, board.scale);
