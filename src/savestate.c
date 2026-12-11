@@ -9,8 +9,12 @@ static const uint8_t filever = 3;
 
 static char statesave_file[512];
 
-bool savestate_exists(void) {
+static void savestate_init(void) {
 	fileio_pref_path(statesave_file, sizeof(statesave_file), "savestate.bin");
+}
+
+bool savestate_exists(void) {
+	savestate_init();
 
 	SDL_IOStream *io = SDL_IOFromFile(statesave_file, "rb");
 	if (!io)
@@ -28,6 +32,8 @@ bool savestate_exists(void) {
 }
 
 bool savestate_delete(void) {
+	savestate_init();
+
 	SDL_IOStream *io = SDL_IOFromFile(statesave_file, "rb");
 	if (!io)
 		return false;
