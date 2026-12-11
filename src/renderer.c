@@ -1,6 +1,7 @@
 #include "renderer.h"
 #include "consts.h"
 #include "gamesettings.h"
+#include "media/textures.h"
 #include <SDL3/SDL.h>
 
 static SDL_Renderer *renderer;
