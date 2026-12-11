@@ -17,6 +17,7 @@
 #include "savestate.h"
 #include "scene.h"
 #include "text.h"
+#include "toast.h"
 #include "virtual_cursor.h"
 #include <SDL3/SDL.h>
 #include <math.h>
@@ -348,21 +349,18 @@ bool game_event(const SDL_Event *ev) {
 
 		case SDL_EVENT_KEY_UP:
 			if (ev->key.key == SDLK_F5) {
+				if (game.mode == GM_Puzzle) {
+					toast_show("Save not allowed in puzzle mode", 2);
+					return true;
+				}
+
 				savestate_save();
+				toast_show("Saved!", 2);
 				return true;
 			}
 
-			if (ev->key.key == SDLK_F6) {
-				savestate_load();
-				return true;
-			}
-
-			if (ev->key.key == SDLK_F1) {
-				board_shuffle_animated(&board, 1);
-				return true;
-			}
-
-			if (ev->key.key == SDLK_U) {
+			if (ev->key.key == SDLK_Z && ev->key.mod & SDL_KMOD_CTRL && gamestate_has_undo()) {
+				sound_play(SND_CLICK);
 				gamestate_undo();
 				return true;
 			}
