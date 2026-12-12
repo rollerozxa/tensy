@@ -148,6 +148,15 @@ SDL_Color color_numbers(int num) {
 	return CLR_WHITE;
 }
 
+SDL_Color color_numbers_default(int num) {
+	if (num < 1 || num > COLOR_COUNT)
+		return CLR_WHITE;
+
+	char hex[7] = {0};
+	memcpy(hex, &default_colors[(num - 1) * 7], 6);
+	return parse_hex_color(hex);
+}
+
 void color_set_number_color(int num, unsigned int color) {
 	if (num < 1 || num > COLOR_COUNT)
 		return;

@@ -23,4 +23,5 @@ void color_load_custom_numbers(void);
 void color_save_custom_numbers(void);
 void color_numbers_reset(void);
 SDL_Color color_numbers(int num);
+SDL_Color color_numbers_default(int num);
 void color_set_number_color(int num, unsigned int color);

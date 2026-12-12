@@ -7,7 +7,6 @@
 #include "scene.h"
 #include "text.h"
 #include <SDL3/SDL.h>
-#include <stdio.h>
 
 static ColorPicker color_picker;
 static int active_number = -1; // 1..9 or -1 for none
@@ -36,8 +35,9 @@ SDL_FPoint gap = {100, 48};
 bool customize_colors_event(const SDL_Event *ev) {
 
 	if (button_event(ev, &reset_button)) {
-		color_numbers_reset();
-		read_number_colors();
+		for (int i = 0; i < 9; i++)
+			number_colors[i] = color_sdl_to_bitpack(color_numbers_default(i + 1));
+
 		active_number = -1;
 		return true;
 	}
