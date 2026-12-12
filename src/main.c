@@ -55,6 +55,7 @@ SDL_AppResult SDL_AppInit(void **rustptr, int argc, char **argv) {
 	SDL_srand(0);
 
 	color_load_custom_numbers();
+	settings_init_defaults();
 	settings_load();
 
 	SDL_SetAppMetadata(APP_NAME, NULL, APP_ID);

@@ -10,6 +10,7 @@ typedef struct {
 	uint64_t total_accumulated_score;
 	char last_username[12];
 	uint32_t numbers[9];
+	uint8_t boardsize_choice;
 } Settings;
 
 typedef enum {
@@ -28,8 +29,11 @@ Settings *settings(void);
 
 bool settings_getflag(SettingFlags flag);
 void settings_toggleflag(SettingFlags flag);
+void settings_setflag(SettingFlags flag, bool value);
 
 void settings_savetimer(float dt);
+
+void settings_init_defaults(void);
 
 bool settings_load(void);
 bool settings_save(void);

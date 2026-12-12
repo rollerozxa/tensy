@@ -5,12 +5,7 @@
 	  (1ULL << FLAG_SOUND) \
 	+ (1ULL << FLAG_MUSIC)
 
-static Settings settings_data = {
-	DEFAULT_FLAGS,
-	0.0f,
-	0, 0,
-	""
-};
+static Settings settings_data = {0};
 
 static bool dirty = false;
 
@@ -31,7 +26,7 @@ void settings_toggleflag(SettingFlags flag) {
 	settings_data.flags = settings_data.flags ^ (1ULL << flag);
 }
 
-static const uint8_t filever = 1;
+static const uint8_t LATEST_VER = 2;
 
 static char settings_file[512];
 
@@ -48,6 +43,12 @@ void settings_savetimer(float dt) {
 	}
 }
 
+void settings_init_defaults(void) {
+	memset(&settings_data, 0, sizeof(settings_data));
+	settings_data.flags = DEFAULT_FLAGS;
+	settings_data.boardsize_choice = 2; // Default to big board size
+}
+
 bool settings_load(void) {
 	fileio_pref_path(settings_file, sizeof(settings_file), "settings.dat");
 
@@ -55,10 +56,12 @@ bool settings_load(void) {
 	if (!io)
 		return false;
 
-	uint8_t tmp;
-	READ_BYTE(tmp);
-	if (tmp != filever)
+	uint8_t filever;
+	READ_BYTE(filever);
+	if (filever > LATEST_VER) {
+		SDL_CloseIO(io);
 		return false; // uhh
+	}
 
 	READ_UINT(settings_data.flags);
 	READ_DOUBLE(settings_data.playtime);
@@ -68,6 +71,9 @@ bool settings_load(void) {
 
 	for (int i = 0; i < 9; ++i)
 		READ_UINT(settings_data.numbers[i]);
+
+	if (filever >= 2)
+		READ_BYTE(settings_data.boardsize_choice);
 
 	SDL_CloseIO(io);
 
@@ -79,7 +85,7 @@ bool settings_save(void) {
 	if (!io)
 		return false;
 
-	WRITE_BYTE(filever);
+	WRITE_BYTE(LATEST_VER);
 	WRITE_UINT(settings_data.flags);
 	WRITE_DOUBLE(settings_data.playtime);
 	WRITE_LONG(settings_data.numbers_removed);
@@ -89,14 +95,14 @@ bool settings_save(void) {
 	for (int i = 0; i < 9; ++i)
 		WRITE_UINT(settings_data.numbers[i]);
 
+	WRITE_BYTE(settings_data.boardsize_choice);
+
 	SDL_CloseIO(io);
 
 	return true;
 }
 
 void settings_clear(void) {
-	settings_data = (Settings){0};
-	settings_data.flags = DEFAULT_FLAGS;
-
+	settings_init_defaults();
 	settings_save();
 }

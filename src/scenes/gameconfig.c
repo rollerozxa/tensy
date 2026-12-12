@@ -22,8 +22,15 @@ static Board board_preview = {NULL, 30, 15, 2};
 static Button go_button;
 static Checkbox physics_checkbox;
 
-void gameconfig_init(void) {
+static void set_board_size(int index) {
+	game.board.boardsize = index;
+	board_change_size(&game.board, board_sizes[index].w, board_sizes[index].h, board_sizes[index].scale);
+	board_change_size(&board_preview, board_sizes[index].w, board_sizes[index].h, SDL_max(0.5f, board_sizes[index].scale - 1));
+	board_zerofill(&game.board);
+	board_zerofill(&board_preview);
+}
 
+void gameconfig_init(void) {
 	for (size_t i = 0; i < num_board_sizes; i++) {
 		int btn_width = 100;
 		SDL_FRect button_rect = {150 + i * (btn_width + 15), 75, btn_width, 40};
@@ -38,9 +45,7 @@ void gameconfig_init(void) {
 		game.board.physics = false;
 
 	board_preview.rect_offset = POINT(150, 50);
-	int cur_bs = game.board.boardsize;
-	board_change_size(&board_preview, board_sizes[cur_bs].w, board_sizes[cur_bs].h, board_sizes[cur_bs].scale -1);
-	board_zerofill(&board_preview);
+	set_board_size(settings()->boardsize_choice);
 }
 
 bool gameconfig_event(const SDL_Event *ev) {
@@ -58,11 +63,8 @@ bool gameconfig_event(const SDL_Event *ev) {
 	for (size_t i = 0; i < num_board_sizes; i++) {
 		BoardSize *board_size = &board_sizes[i];
 		if ((i != 3 || show_hyuge) && button_event(ev, &board_size->button)) {
-			game.board.boardsize = i;
-			board_change_size(&game.board, board_size->w, board_size->h, board_size->scale);
-			board_change_size(&board_preview, board_size->w, board_size->h, SDL_max(0.5f, board_size->scale - 1));
-			board_zerofill(&game.board);
-			board_zerofill(&board_preview);
+			settings()->boardsize_choice = i;
+			set_board_size(i);
 			return true;
 		}
 	}
