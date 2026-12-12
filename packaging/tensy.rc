@@ -21,7 +21,7 @@ BEGIN
             VALUE "FileDescription",  "Tensy"
             VALUE "FileVersion",      VER_STRING
             VALUE "InternalName",     "tensy"
-            VALUE "LegalCopyright",   "Copyright (c) 2024-2025 ROllerozxa"
+            VALUE "LegalCopyright",   "Copyright (c) 2024-2026 ROllerozxa"
             VALUE "OriginalFilename", "tensy.exe"
             VALUE "ProductName",      "Tensy"
             VALUE "ProductVersion",   VER_STRING
