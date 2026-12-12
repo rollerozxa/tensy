@@ -125,6 +125,7 @@ bool highscores_file_load(void) {
 				Highscore *entry = &highscores[gamemode_index][j][k];
 				READ_UINT(entry->score);
 				READ_STRING(entry->name, 12);
+				entry->name[12] = '\0';
 			}
 		}
 	}

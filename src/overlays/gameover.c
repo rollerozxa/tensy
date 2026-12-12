@@ -12,7 +12,6 @@
 #include "scene.h"
 #include "text.h"
 #include <SDL3/SDL.h>
-#include <stdio.h>
 
 static Button exit_button;
 static TextInput name_input;
@@ -22,13 +21,14 @@ void gameover_init(void) {
 	TEXTINPUT(name_input, RECT(0, 0, 200, 40), "Player");
 	name_input.max_length = 12;
 
-	textinput_settext(&name_input, settings()->last_username);
+	if (settings()->last_username[0] != '\0')
+		textinput_settext(&name_input, settings()->last_username);
 }
 
 bool gameover_event(const SDL_Event *ev) {
 	if (button_event(ev, &exit_button) || is_escaping(ev)) {
 		highscore_register(game, name_input.buffer);
-		memcpy(settings()->last_username, name_input.buffer, 12);
+		SDL_strlcpy(settings()->last_username, name_input.buffer, sizeof(settings()->last_username));
 		overlay_hide();
 		scene_switch("selectmode");
 		return true;

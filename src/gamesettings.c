@@ -68,6 +68,7 @@ bool settings_load(void) {
 	READ_LONG(settings_data.numbers_removed);
 	READ_LONG(settings_data.total_accumulated_score);
 	READ_STRING(settings_data.last_username, 12);
+	settings_data.last_username[12] = '\0';
 
 	for (int i = 0; i < 9; ++i)
 		READ_UINT(settings_data.numbers[i]);

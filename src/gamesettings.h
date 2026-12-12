@@ -8,7 +8,7 @@ typedef struct {
 	double playtime;
 	uint64_t numbers_removed;
 	uint64_t total_accumulated_score;
-	char last_username[12];
+	char last_username[13]; // 12 chars + null terminator in memory
 	uint32_t numbers[9];
 	uint8_t boardsize_choice;
 } Settings;

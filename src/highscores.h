@@ -9,7 +9,7 @@
 
 typedef struct {
 	unsigned int score;
-	char name[12];
+	char name[13]; // 12 chars + null terminator in memory
 } Highscore;
 
 extern Highscore highscores[gamemode_count][4][MAX_HIGHSCORES];
