@@ -235,6 +235,15 @@ static void save_or_open_puzzle_level(bool save) {
 
 #define CELL 10.0f * puzzle.boardsize
 
+static bool puzzle_set_cell(int x, int y, char value) {
+	puzzle.board[y][x] = value;
+	editor_dirty = true;
+	btn_play._disabled = puzzle_editor_board_empty();
+
+	// Ergonomics
+	return true;
+}
+
 static bool puzzle_editor_event(const SDL_Event *ev) {
 	if (is_escaping(ev)) {
 		if (editor_dirty)
@@ -318,22 +327,26 @@ static bool puzzle_editor_event(const SDL_Event *ev) {
 		}
 
 		// Number input (0-9)
-		if ((key >= SDLK_0 && key <= SDLK_9) || (key >= SDLK_KP_0 && key <= SDLK_KP_9)) {
-			char v = 0;
-			if (key >= SDLK_0 && key <= SDLK_9)
-				v = key - SDLK_0;
-			else
-				v = key - SDLK_KP_0;
-			v += '0';
+		if (key == SDLK_0)
+			return puzzle_set_cell(sel.x, sel.y, 0);
 
-			if (v == '0')
-				v = 0;
+		if (key >= SDLK_1 && key <= SDLK_9) {
+			char v = key - SDLK_0 + '0';
+			return puzzle_set_cell(sel.x, sel.y, v);
+		}
 
-			puzzle.board[sel.y][sel.x] = v;
-			editor_dirty = true;
-
-			btn_play._disabled = puzzle_editor_board_empty();
-			return true;
+		// Keypad
+		switch (key) {
+		case SDLK_KP_0: return puzzle_set_cell(sel.x, sel.y, 0);
+		case SDLK_KP_1: return puzzle_set_cell(sel.x, sel.y, '1');
+		case SDLK_KP_2: return puzzle_set_cell(sel.x, sel.y, '2');
+		case SDLK_KP_3: return puzzle_set_cell(sel.x, sel.y, '3');
+		case SDLK_KP_4: return puzzle_set_cell(sel.x, sel.y, '4');
+		case SDLK_KP_5: return puzzle_set_cell(sel.x, sel.y, '5');
+		case SDLK_KP_6: return puzzle_set_cell(sel.x, sel.y, '6');
+		case SDLK_KP_7: return puzzle_set_cell(sel.x, sel.y, '7');
+		case SDLK_KP_8: return puzzle_set_cell(sel.x, sel.y, '8');
+		case SDLK_KP_9: return puzzle_set_cell(sel.x, sel.y, '9');
 		}
 
 		break;
