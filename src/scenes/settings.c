@@ -135,6 +135,8 @@ void settings_update(float dt) {
 	// Update check status if user fullscreens using keybind in settings dialog
 	fullscreen_checkbox.checked = settings_getflag(FLAG_FULLSCREEN);
 
+	customize_colors_button._disabled = settings_getflag(FLAG_MONO_NUMBERS);
+
 	SDL_DateTime date = datetime_now();
 	if (date.minute == 55)
 		trigger_secret_five();
