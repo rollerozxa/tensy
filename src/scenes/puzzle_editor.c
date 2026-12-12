@@ -254,6 +254,35 @@ static bool puzzle_editor_event(const SDL_Event *ev) {
 		return true;
 	}
 
+	if (button_event(ev, &btn_new)) {
+		puzzle_editor_reset_board();
+		sel = (SDL_Point){0, 0};
+		return true;
+	}
+
+	if (button_event(ev, &btn_open)) {
+		save_or_open_puzzle_level(false);
+		return true;
+	}
+
+	if (button_event(ev, &btn_save)) {
+		save_or_open_puzzle_level(true);
+		return true;
+	}
+
+	if (button_event(ev, &btn_play)) {
+		game.puzzle_id = -1;
+		game.puzzle = &puzzle;
+		game.testplaying_puzzle = true;
+		scene_switch("game");
+		return true;
+	}
+
+	if (button_event(ev, &btn_help)) {
+		overlay_switch("puzzle_editor_help");
+		return true;
+	}
+
 	switch (ev->type) {
 
 	case SDL_EVENT_MOUSE_BUTTON_DOWN: {}
@@ -350,35 +379,6 @@ static bool puzzle_editor_event(const SDL_Event *ev) {
 		}
 
 		break;
-	}
-
-	if (button_event(ev, &btn_new)) {
-		puzzle_editor_reset_board();
-		sel = (SDL_Point){0, 0};
-		return true;
-	}
-
-	if (button_event(ev, &btn_open)) {
-		save_or_open_puzzle_level(false);
-		return true;
-	}
-
-	if (button_event(ev, &btn_save)) {
-		save_or_open_puzzle_level(true);
-		return true;
-	}
-
-	if (button_event(ev, &btn_play)) {
-		game.puzzle_id = -1;
-		game.puzzle = &puzzle;
-		game.testplaying_puzzle = true;
-		scene_switch("game");
-		return true;
-	}
-
-	if (button_event(ev, &btn_help)) {
-		overlay_switch("puzzle_editor_help");
-		return true;
 	}
 
 	return false;
