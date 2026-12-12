@@ -211,6 +211,9 @@ static void SDLCALL open_puzzle_level_cb(void *userdata, const char * const *fil
 	puzzle.boardsize = (float)cellsize / 10;
 	sel = (SDL_Point){0, 0};
 
+	// In case we load an empty puzzle
+	btn_play._disabled = puzzle_editor_board_empty();
+
 	sound_play(SND_WOOZY);
 	toast_show("Board loaded", 3);
 }
