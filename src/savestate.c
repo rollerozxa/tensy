@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <unistd.h>
 
-static const uint8_t filever = 3;
+static const uint8_t LATEST_VER = 3;
 
 static char statesave_file[512];
 
@@ -20,9 +20,9 @@ bool savestate_exists(void) {
 	if (!io)
 		return false;
 
-	uint8_t tmp;
-	READ_BYTE(tmp);
-	if (tmp < 2 || tmp > filever) {
+	uint8_t filever;
+	READ_BYTE(filever);
+	if (filever < 2 || filever > LATEST_VER) {
 		SDL_CloseIO(io);
 		return false; // wrong version, pretend it doesn't exist
 	}
@@ -49,7 +49,7 @@ bool savestate_save(void) {
 	if (!io)
 		return false;
 
-	WRITE_BYTE(filever);
+	WRITE_BYTE(LATEST_VER);
 	WRITE_LONG(game.identifier);
 	WRITE_UINT(game.score);
 	WRITE_INT(game.mode);
@@ -87,9 +87,9 @@ bool savestate_load(void) {
 	if (!io)
 		return false;
 
-	uint8_t tmp;
-	READ_BYTE(tmp);
-	if (tmp < 2 || tmp > filever) {
+	uint8_t filever;
+	READ_BYTE(filever);
+	if (filever < 2 || filever > LATEST_VER) {
 		SDL_CloseIO(io);
 		return false; // uhh
 	}
@@ -158,7 +158,7 @@ uint64_t savestate_read_identifier(void) {
 
 	uint8_t tmp;
 	READ_BYTE(tmp);
-	if (tmp < 2 || tmp > filever) {
+	if (tmp < 2 || tmp > LATEST_VER) {
 		SDL_CloseIO(io);
 		return false; // uhh
 	}
