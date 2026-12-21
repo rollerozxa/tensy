@@ -101,6 +101,8 @@ elseif(NINTENDO_3DS)
 	ctr_create_3dsx(${PROJ})
 elseif(NINTENDO_SWITCH)
 	nx_create_nro(${PROJ})
+elseif(NINTENDO_WII)
+	ogc_create_dol(${PROJ})
 elseif(APPLE)
 	set(BUNDLE_PATH "${PROJ}.app/Contents")
 

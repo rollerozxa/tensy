@@ -32,7 +32,11 @@ void textures_force_nearest(bool force) {
 }
 
 SDL_ScaleMode textures_get_scalemode(void) {
+#ifdef SDL_PLATFORM_OGC
+	return SDL_SCALEMODE_NEAREST;
+#else
 	return force_nearest ? SDL_SCALEMODE_NEAREST : SDL_SCALEMODE_PIXELART;
+#endif
 }
 
 #define LOAD_TEX(id, data, path) \

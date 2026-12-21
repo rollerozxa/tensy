@@ -88,7 +88,12 @@ SDL_AppResult SDL_AppInit(void **rustptr, int argc, char **argv) {
 	windowflags |= SDL_WINDOW_OPENGL;
 #endif
 
+#ifdef SDL_PLATFORM_OGC
+	const SDL_DisplayMode *mode = SDL_GetCurrentDisplayMode(SDL_GetPrimaryDisplay());
+	window = SDL_CreateWindow(APP_NAME, mode->w, mode->h, windowflags);
+#else
 	window = SDL_CreateWindow(APP_NAME, WINDOW_W, WINDOW_H, windowflags);
+#endif
 
 	if (!window || !renderer_init(window)) {
 		const char *error = SDL_GetError();

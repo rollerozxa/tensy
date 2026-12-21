@@ -2,4 +2,5 @@ libxmp
 SDL
 SDL_mixer
 SDL-switch
+SDL-wii
 *.tar.gz

@@ -65,10 +65,10 @@
 	#define ENABLE_EXITING true
 #endif
 
-#if !defined(SDL_PLATFORM_ANDROID) && !defined(SDL_PLATFORM_VITA)
+#if !defined(SDL_PLATFORM_ANDROID) && !defined(SDL_PLATFORM_VITA) && !defined(SDL_PLATFORM_OGC)
 	#define SUPPORTS_PIXEL_PERFECT true
 #endif
 
-#if defined(SDL_PLATFORM_VITA) || defined(SDL_PLATFORM_SWITCH)
+#if defined(SDL_PLATFORM_VITA) || defined(SDL_PLATFORM_SWITCH) || defined(SDL_PLATFORM_OGC)
 	#define ALWAYS_GAMEPAD true
 #endif

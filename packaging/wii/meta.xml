@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<app version="1">
+	<name>Tensy</name>
+	<coder>ROllerozxa</coder>
+	<short_description>Match numbers to make them add up to 10</short_description>
+	<long_description>A simple but addictive puzzle game. Your mission is to match numbers such that they add up to 10.
+
+Simply click and drag with your mouse, or tap and drag on mobile to make a selection and make sure the numbers add up to 10!</long_description>
+</app>

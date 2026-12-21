@@ -13,7 +13,7 @@ static SDL_Texture *font_tex;
 // - Vita doesn't support pixelart scaling so to make the font not look crusty, we use linear scaling
 //   and then also scale it up by some big amount to not make it blurry.
 
-#ifdef SDL_PLATFORM_VITA
+#if defined(SDL_PLATFORM_VITA) || defined(SDL_PLATFORM_OGC)
 	#define FONT_SCALE 8
 	#define FONT_SCALEMODE SDL_SCALEMODE_LINEAR
 #else

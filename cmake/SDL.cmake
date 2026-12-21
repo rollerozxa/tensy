@@ -7,6 +7,8 @@ if(NINTENDO_SWITCH)
 		"https://github.com/rollerozxa/SDL/archive/${DEP_SDL_VER}.tar.gz"
 		"SKIP"
 	)
+elseif(NINTENDO_WII)
+	# TODO: put my changes for the SDL3 wii port in another fork branch
 else()
 	set(DEP_SDL_VER "af65db009709c9e146052b8734dd2864949fcd5f")
 	download_dep_tarball(
@@ -21,6 +23,10 @@ set(SDL_SHARED OFF CACHE BOOL "" FORCE)
 set(SDL_STATIC ON CACHE BOOL "" FORCE)
 
 set(DISABLED_FEATURES CAMERA GPU HAPTIC SENSOR TESTS VULKAN)
+
+if(NINTENDO_WII)
+	set(SDL_OPENGL OFF CACHE BOOL "" FORCE)
+endif()
 
 if(WIN32 OR LINUX OR (APPLE AND NOT IOS))
 	list(APPEND DISABLED_FEATURES OPENGLES)
@@ -45,6 +51,8 @@ endif()
 if(NINTENDO_SWITCH)
 	add_definitions(-DSDL_HAVE_STB=1)
 	add_subdirectory(lib/SDL-switch EXCLUDE_FROM_ALL)
+elseif(NINTENDO_WII)
+	add_subdirectory(lib/SDL-wii EXCLUDE_FROM_ALL)
 else()
 	add_subdirectory(lib/SDL EXCLUDE_FROM_ALL)
 endif()
