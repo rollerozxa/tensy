@@ -9,6 +9,7 @@
 #include "mouse.h"
 #include "overlay.h"
 #include "puzzles.h"
+#include "renderer.h"
 #include "scene.h"
 #include "text.h"
 #include "toast.h"
@@ -219,19 +220,19 @@ static void SDLCALL open_puzzle_level_cb(void *userdata, const char * const *fil
 }
 
 static void save_or_open_puzzle_level(bool save) {
-	const SDL_DialogFileFilter filters[] = {
+	static const SDL_DialogFileFilter filters[] = {
 		{ "Tensy puzzle", "tpz" },
 		{ "All files", "*" }
 	};
 
 	if (save)
 		SDL_ShowSaveFileDialog(save_puzzle_level_cb,
-			NULL, NULL,
+			NULL, renderer_get_window(),
 			filters, SDL_arraysize(filters),
 			SDL_GetBasePath());
 	else
 		SDL_ShowOpenFileDialog(open_puzzle_level_cb,
-			NULL, NULL,
+			NULL, renderer_get_window(),
 			filters, SDL_arraysize(filters),
 			SDL_GetBasePath(), false);
 }

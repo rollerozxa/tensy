@@ -9,6 +9,7 @@ void renderer_present(void);
 void renderer_destroy(void);
 
 const char *renderer_get_driver_name(void);
+SDL_Window *renderer_get_window(void);
 
 SDL_Texture *renderer_create_texture_from_surface(SDL_Surface *surface);
 

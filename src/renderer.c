@@ -37,6 +37,10 @@ const char *renderer_get_driver_name(void) {
 	return SDL_GetRendererName(renderer);
 }
 
+SDL_Window *renderer_get_window(void) {
+	return SDL_GetRenderWindow(renderer);
+}
+
 SDL_Texture *renderer_create_texture_from_surface(SDL_Surface *surface) {
 	SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, surface);
 	return texture;
