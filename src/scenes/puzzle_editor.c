@@ -78,8 +78,10 @@ static void puzzle_editor_init(void) {
 
 	sel = (SDL_Point){0, 0};
 
-#if defined(SDL_PLATFORM_VITA) || defined(SDL_PLATFORM_EMSCRIPTEN)
+#if defined(SDL_PLATFORM_VITA)
 	btn_open._disabled = true;
+#endif
+#if defined(SDL_PLATFORM_VITA) || defined(SDL_PLATFORM_EMSCRIPTEN)
 	btn_save._disabled = true;
 #endif
 }
