@@ -15,7 +15,7 @@ static bool virtual_active = false;
 static VirtualCursorState virtual_state = VC_INACTIVE;
 
 // Default deadzone for joystick input
-static const float JOYSTICK_DEADZONE = 0.05f;
+static const float JOYSTICK_DEADZONE = 0.10f;
 
 // Cursor speed in screen pixels at full stick tilt
 static const float CURSOR_SPEED = 600.0f;
