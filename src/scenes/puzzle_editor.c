@@ -253,6 +253,9 @@ static bool puzzle_set_cell(int x, int y, char value) {
 }
 
 static bool puzzle_editor_event(const SDL_Event *ev) {
+	if (overlay_exists())
+		return false;
+
 	if (is_escaping(ev)) {
 		if (editor_dirty)
 			overlay_switch("puzzle_editor_exit");
