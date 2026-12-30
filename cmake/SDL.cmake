@@ -10,12 +10,12 @@ if(NINTENDO_SWITCH)
 elseif(NINTENDO_WII)
 	# TODO: put my changes for the SDL3 wii port in another fork branch
 else()
-	set(DEP_SDL_VER "af65db009709c9e146052b8734dd2864949fcd5f")
+	set(DEP_SDL_VER "f03f80ae8e0f86bb788e3cf92095c322c2da9bd9")
 	download_dep_tarball(
 		"SDL"
 		"${DEP_SDL_VER}"
 		"https://github.com/libsdl-org/SDL/archive/${DEP_SDL_VER}.tar.gz"
-		"803789c7d0f9d3df9404eceec41449ccc9a6bf8d31becd6146271d30402565e4"
+		"b0681474ac4bece1a7340cd874e655000cfaef2323bf60ed78d157119e8bc239"
 	)
 endif()
 
