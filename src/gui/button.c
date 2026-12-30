@@ -3,6 +3,7 @@
 #include "consts.h"
 #include "draw.h"
 #include "font.h"
+#include "gui/tooltip.h"
 #include "media/sound.h"
 #include "mouse.h"
 #include "text.h"
@@ -60,6 +61,14 @@ void button(Button *button) {
 
 	font_set_color(CLR_WHITE);
 	text_draw_shadow_centered(text, &rect, label_scale(rect.h));
+
+	if (button->tooltip) {
+		if (SDL_PointInRectFloat(&mouse, &rect))
+			tooltip_show_scale(button->tooltip, button->_disabled ? 1 : 2);
+		// Only hide if the current tooltip is this button's tooltip
+		else if (strncmp(tooltip_get_text(), button->tooltip, 256) == 0)
+			tooltip_hide();
+	}
 }
 
 void button_bar(Button **buttons, float x, float y, float yp) {

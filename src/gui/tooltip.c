@@ -12,10 +12,17 @@
 
 static bool tooltip_active = false;
 static const char *tooltip_text = NULL;
+static int tooltip_scale = 1;
 
 void tooltip_show(const char *text) {
 	tooltip_text = text;
 	tooltip_active = true;
+}
+
+void tooltip_show_scale(const char *text, int scale) {
+	tooltip_text = text;
+	tooltip_active = true;
+	tooltip_scale = scale;
 }
 
 const char *tooltip_get_text(void) {
@@ -25,6 +32,11 @@ const char *tooltip_get_text(void) {
 void tooltip_hide(void) {
 	tooltip_text = NULL;
 	tooltip_active = false;
+	tooltip_scale = 2;
+}
+
+void tooltip_set_scale(int scale) {
+	tooltip_scale = scale;
 }
 
 void tooltip_draw(void) {
@@ -34,7 +46,7 @@ void tooltip_draw(void) {
 	SDL_FPoint mouse;
 	mouse_get_state_scaled(&mouse);
 
-	SDL_FRect tooltip_bg = {0, 0, (strlen(tooltip_text)) * 12 + 20, 32};
+	SDL_FRect tooltip_bg = {0, 0, (strlen(tooltip_text)) * (6*tooltip_scale) + (10*tooltip_scale), 8 + (12*tooltip_scale)};
 
 	// Clamp position to screen bounds
 	tooltip_bg.x = SDL_clamp(mouse.x + 10, 0, SCREEN_W - tooltip_bg.w);
@@ -50,5 +62,5 @@ void tooltip_draw(void) {
 	draw_set_blend(false);
 
 	font_set_color(CLR_WHITE);
-	text_draw_shadow_centered(tooltip_text, &tooltip_bg, 2);
+	text_draw_shadow_centered(tooltip_text, &tooltip_bg, tooltip_scale);
 }
