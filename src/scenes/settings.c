@@ -28,15 +28,33 @@ static void trigger_secret_five(void) {
 }
 
 void settings_init(void) {
-	CHECKBOX(mono_numbers_checkbox, POINT(20,80), settings_getflag(FLAG_MONO_NUMBERS), "Monochrome numbers");
-	CHECKBOX(sound_checkbox, POINT(20, 80+40*1), settings_getflag(FLAG_SOUND), "Sound effects");
-	CHECKBOX(reduced_motion_checkbox, POINT(20, 80+40*2), settings_getflag(FLAG_REDUCED_MOTION), "Reduced motion");
-	CHECKBOX(fullscreen_checkbox, POINT(20, 80+40*3), settings_getflag(FLAG_FULLSCREEN), "Fullscreen");
+	int x = 80;
+	CHECKBOX(mono_numbers_checkbox, POINT(20,x), settings_getflag(FLAG_MONO_NUMBERS), "Monochrome numbers");
 
-	CHECKBOX(music_checkbox, POINT(320, 80), settings_getflag(FLAG_MUSIC), "Music");
-	CHECKBOX(pixel_perfect_checkbox, POINT(320, 80+40*1), settings_getflag(FLAG_PIXEL_PERFECT), "Pixel perfect scaling");
-	CHECKBOX(gamepad_checkbox, POINT(320, 80+40*2), settings_getflag(FLAG_DISABLE_GAMEPAD), "Disable gamepad input");
-	CHECKBOX(clock_checkbox, POINT(320, 80+40*3), settings_getflag(FLAG_CLOCK), "Show clock & battery");
+	x += 40;
+	CHECKBOX(sound_checkbox, POINT(20, x), settings_getflag(FLAG_SOUND), "Sound effects");
+
+	x += 40;
+	CHECKBOX(reduced_motion_checkbox, POINT(20, x), settings_getflag(FLAG_REDUCED_MOTION), "Reduced motion");
+
+	x += 40;
+	CHECKBOX(fullscreen_checkbox, POINT(20, x), settings_getflag(FLAG_FULLSCREEN), "Fullscreen");
+
+	x = 80;
+	CHECKBOX(music_checkbox, POINT(320, x), settings_getflag(FLAG_MUSIC), "Music");
+
+#ifdef SUPPORTS_PIXEL_PERFECT
+	x += 40;
+#endif
+	CHECKBOX(pixel_perfect_checkbox, POINT(320, x), settings_getflag(FLAG_PIXEL_PERFECT), "Pixel perfect scaling");
+
+#ifndef ALWAYS_GAMEPAD
+	x += 40;
+#endif
+	CHECKBOX(gamepad_checkbox, POINT(320, x), settings_getflag(FLAG_DISABLE_GAMEPAD), "Disable gamepad input");
+
+	x += 40;
+	CHECKBOX(clock_checkbox, POINT(320, x), settings_getflag(FLAG_CLOCK), "Show clock & battery");
 
 	BUTTON(save_button, RECT(220,300,200,40), "Save & Go back");
 	BUTTON(delete_data_button, RECT(420,20,200,40), "Clear save data");
