@@ -95,11 +95,13 @@ static void SDLCALL save_puzzle_level_cb(void *userdata, const char * const *fil
 	const char *path = *filelist;
 	char *newpath = NULL;
 
+#ifndef SDL_PLATFORM_ANDROID
 	// If path does not end with ".tpz", append it
 	const char *ext = SDL_strrchr(path, '.');
 	if (!ext || SDL_strcasecmp(ext, ".tpz") != 0) {
 		SDL_asprintf(&newpath, "%s.tpz", path);
 	}
+#endif
 
 	SDL_IOStream *stream = SDL_IOFromFile(newpath ? newpath : path, "w");
 	if (!stream) {
