@@ -28,6 +28,9 @@ if(NINTENDO_WII)
 	set(SDL_OPENGL OFF CACHE BOOL "" FORCE)
 endif()
 
+# liburing is broken in the old debian version we use for linux CI
+set(SDL_LIBURING OFF CACHE BOOL "" FORCE)
+
 if(WIN32 OR LINUX OR (APPLE AND NOT IOS))
 	list(APPEND DISABLED_FEATURES OPENGLES)
 endif()
