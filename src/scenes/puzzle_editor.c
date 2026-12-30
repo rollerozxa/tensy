@@ -82,7 +82,7 @@ static void puzzle_editor_init(void) {
 	btn_open._disabled = true;
 	btn_save.tooltip = "Loading not supported on this platform";
 #endif
-#if defined(SDL_PLATFORM_VITA) || defined(SDL_PLATFORM_EMSCRIPTEN) || SDL_PLATFORM_LINUX
+#if defined(SDL_PLATFORM_VITA) || defined(SDL_PLATFORM_EMSCRIPTEN)
 	btn_save._disabled = true;
 	btn_save.tooltip = "Saving not supported on this platform";
 #endif
