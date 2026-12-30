@@ -1,0 +1,4 @@
+- Add gamepad support
+- Add in-game configuration menu for number colours
+- New experimental puzzle game mode
+- Lots of bugfixes
